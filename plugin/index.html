@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src wss://data-stream.binance.vision https://data-api.binance.vision; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>虚拟币盯盘</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="plugin.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="source">MEMOMIND · BINANCE SPOT</p>
+      <h1>虚拟币盯盘</h1>
+      <p id="market-state" class="market-state" role="status">正在连接行情</p>
+    </header>
+    <table aria-label="现货行情">
+      <thead><tr><th scope="col">币种</th><th id="quote-heading" scope="col">最新价 · USDT</th><th scope="col">24 小时</th></tr></thead>
+      <tbody id="quotes"></tbody>
+    </table>
+    <footer>
+      <p id="device-state" role="status">正在连接眼镜</p>
+      <button id="reconnect" type="button">重新连接</button>
+    </footer>
+    <details class="settings" id="settings">
+      <summary>自选设置</summary>
+      <form id="watchlist-form" novalidate>
+        <label for="symbols">币种代码</label>
+        <input id="symbols" type="text" placeholder="BTC, ETH, SOL, WIF" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="symbols-hint">
+        <p id="symbols-hint" class="hint">用逗号或空格分隔，最多 4 个。眼镜上按这里的顺序显示。</p>
+        <label for="quote">报价币</label>
+        <select id="quote"></select>
+        <div class="actions">
+          <button type="submit" id="save">应用设置</button>
+          <button type="button" id="defaults">填入默认值</button>
+        </div>
+        <p id="settings-status" class="hint" role="status"></p>
+      </form>
+    </details>
+  </main>
+</body>
+</html>

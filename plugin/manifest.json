@@ -1,0 +1,44 @@
+{
+  "id": "com.github.zcx960.memomind-crypto-watch",
+  "name": "虚拟币盯盘 · 通用版",
+  "version": "0.2.0",
+  "entry": "index.html",
+  "bridgeVersion": "2.0",
+  "schemaVersion": 2,
+  "permissionPolicyVersion": 1,
+  "permissions": [
+    {
+      "name": "network",
+      "required": true,
+      "reason": "读取 Binance 公开现货行情"
+    },
+    {
+      "name": "display",
+      "required": true,
+      "reason": "将行情显示在镜片上"
+    },
+    {
+      "name": "storage",
+      "required": false,
+      "reason": "在本机记住自选币种与报价币"
+    },
+    {
+      "name": "device.events",
+      "required": false,
+      "scope": { "types": ["connection"] }
+    }
+  ],
+  "deviceRequirements": {
+    "preferredPluginId": "com.gm.example.web-bridge",
+    "protocols": [
+      {
+        "id": "gm.scene",
+        "minVersion": "1.0"
+      },
+      {
+        "id": "gm.scene-lz4",
+        "minVersion": "1.0"
+      }
+    ]
+  }
+}
